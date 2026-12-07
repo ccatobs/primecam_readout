@@ -616,6 +616,8 @@ Results and partial results are saved under `tmp/atten_survey_<board>_<drone>_*/
 
 The board registry is defined in `src/alcove.py`; the implementation of several operations is selected by the installed gateware generation. For the authoritative command list on a given checkout, use the CLI `--help` output. The VNA resonator finder is called internally by command 41 and is not a separately registered command.
 
+For the proposed offline, warm-electronics, and cold-detector command validation suites, see the [command testing plan](docs/command_testing.md).
+
 #### `performFullVnaSweep` arguments {#findvnaresonators-arguments}
 
 The command accepts the keyword arguments of the VNA resonator finder in `src/alcove_commands/analysis.py`, including `peak_prom_std`, `peak_prom_db`, `peak_dis`, `width_min`, `width_max`, `stitch`, `stitch_sw`, `remove_cont`, `continuum_wn`, `remove_noise`, `noise_wn`, and the `_hz` distance/width overrides. Defaults and additional options are defined in `_findResonatorsVna`; the full VNA sweep fixes `stitch_bw=1000`.
