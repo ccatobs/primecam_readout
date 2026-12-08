@@ -511,10 +511,10 @@ def _waitForBlueforsTemperatureStable(
     controller,
     setpoint,                    # K not mK!
     sample_period=60.0,          # seconds
-    window_size=5,               # number of samples
-    tol_mean=0.002,              # K
-    tol_slope=1e-4,              # K / minute
-    tol_std=0.001,               # K
+    window_size=8,               # number of samples
+    tol_mean=0.003,              # K
+    tol_slope=5e-4,              # K / minute
+    tol_std=0.002,               # K
     timeout=None                 # seconds, or None
 ):
     """
