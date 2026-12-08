@@ -511,6 +511,34 @@ def getNCLO(chan=None):
 
 
 # ============================================================================ #
+# loadFCenter
+def loadFCenter(tol_mhz=1.0):
+    """Load the saved center LO frequency [Hz], checked against the hardware.
+
+    Raises if the saved value disagrees with the LO actually programmed, which
+    means the saved value is not the one that goes with the current comb.
+    The check is skipped (with a message) if the hardware cannot be read.
+
+    tol_mhz: (float) Allowed difference between saved and hardware LO [MHz].
+    """
+
+    f_center = float(io.load(io.file.f_center_vna))
+
+    try:
+        f_lo_hw = abs(getNCLO()) # adc mixer is -lofreq
+    except Exception as e:
+        print(f"loadFCenter: LO check skipped, cannot read hardware: {e}")
+        return f_center
+
+    if abs(f_lo_hw - f_center/1e6) > tol_mhz:
+        raise RuntimeError(
+            f"Saved f_center_vna ({f_center/1e6} MHz) does not match "
+            f"hardware LO ({f_lo_hw} MHz). Run setNCLO or fix the saved file.")
+
+    return f_center
+
+
+# ============================================================================ #
 # _setNCLO2
 def _setNCLO2(chan, lofreq):
     """

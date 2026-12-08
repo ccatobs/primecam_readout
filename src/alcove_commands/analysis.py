@@ -239,6 +239,30 @@ def _findMins(f, Z, stitch_bw=None):
 
 
 # ============================================================================ #
+# _warnIfSweepOffCenter
+def _warnIfSweepOffCenter(f, tol_frac=0.05):
+    """Print a warning if the sweep axis is not centered on the saved LO.
+    A mismatch suggests the sweep and the saved f_center_vna do not belong
+    together. Not an error since combs need not be symmetric.
+
+    f: (1D array of floats) Sweep frequencies [Hz].
+    """
+
+    import numpy as np
+
+    try:
+        f_center = float(io.load(io.file.f_center_vna))
+    except Exception:
+        return
+
+    f = np.real(f)
+    span = f.max() - f.min()
+    if abs((f.max() + f.min())/2 - f_center) > tol_frac*span:
+        print(f"WARNING: sweep spans {f.min()/1e6:.2f}-{f.max()/1e6:.2f} MHz "
+              f"but saved LO is {f_center/1e6:.2f} MHz.")
+
+
+# ============================================================================ #
 # findVnaResonators
 def findVnaResonators(**kwargs):
     """Find the resonator peak frequencies from vnaSweep S21.
@@ -247,6 +271,7 @@ def findVnaResonators(**kwargs):
     """
 
     f, Z = io.load(io.file.s21_vna)
+    _warnIfSweepOffCenter(f)
     f_res = _findResonatorsVna(f, Z, **kwargs)
     print(f"findVnaResonators: Found resonators: {len(f_res)}")
 

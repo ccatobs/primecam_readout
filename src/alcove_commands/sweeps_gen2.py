@@ -91,7 +91,7 @@ def _vnaSweep(sweep_steps=None):
 
     chan = cfg_b.drid
 
-    f_center = io.load(io.file.f_center_vna)
+    f_center = alcove_base.loadFCenter()
     freqs_bb = io.load(io.file.freqs_vna)
 
     S21 = np.array(_sweep( # =(f,Z)
@@ -119,7 +119,7 @@ def targetSweep(chan_bw=None, sweep_steps=None):
 
     chan = cfg_b.drid
     
-    f_center = io.load(io.file.f_center_vna) # Hz
+    f_center = alcove_base.loadFCenter() # Hz
     freqs_rf = io.load(io.file.f_res_targ)
     freqs_bb = freqs_rf - f_center
 
@@ -165,7 +165,7 @@ def customSweep(bw=1., sweep_steps=None):
     except:  # fallback to config value
         chan_bw = cfg_b.sweep_chan_bw
     
-    f_center = io.load(io.file.f_center_vna) # Hz
+    f_center = alcove_base.loadFCenter() # Hz
     freqs_rf = io.load(io.file.f_rf_tones_comb_cust)
     freqs_bb = freqs_rf - f_center
 

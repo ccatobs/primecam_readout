@@ -32,7 +32,7 @@ def _dateFromFilename(file_path):
     """
 
     # timestamp extraction should be centralized to base_io
-    match = re.search(r"_(\d{8}T\d{6}Z)\.", os.path.basename(file_path))
+    match = re.search(r"_(\d{8}T\d{6}Z)(?:_\d+)?\.", os.path.basename(file_path))
     if match:
         datetime_str = match.group(1)
         try: # to make into datetime object and return

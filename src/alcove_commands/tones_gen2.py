@@ -504,7 +504,7 @@ def _writeComb(chan, freqs, amps, phis, f_center=None):
 
     # Persistence
     if f_center is None:
-        f_center = io.load(io.file.f_center_vna)
+        f_center = alcove_base.loadFCenter()
     freqs_rf_actual = sig['freqs'] + f_center
 
     io.save(io.file.f_rf_tones_comb, freqs_rf_actual)
@@ -911,7 +911,7 @@ def writeTargCombFromVnaSweep():
     Note that vnaSweep and findVnaResonators must be run first.
     """
 
-    f_center   = io.load(io.file.f_center_vna) # Hz
+    f_center   = alcove_base.loadFCenter() # Hz
     freqs_rf = io.load(io.file.f_res_vna).real
     freqs_bb = freqs_rf - f_center
 
@@ -949,7 +949,7 @@ def writeTargCombFromTargSweep(cal_tones=False, new_amps_and_phis=False):
 
     chan = cfg_b.drid
 
-    f_center   = io.load(io.file.f_center_vna)
+    f_center   = alcove_base.loadFCenter()
     freqs_rf = io.load(io.file.f_res_targ).real
     amps = io.load(io.file.a_res_targ)
     phis = io.load(io.file.p_res_targ)
@@ -1004,7 +1004,7 @@ def writeCombFromCustomList():
 
     chan = cfg_b.drid
 
-    f_center   = io.load(io.file.f_center_vna)
+    f_center   = alcove_base.loadFCenter()
     freqs_rf = io.load(io.file.f_rf_tones_comb_cust)
     amps = io.load(io.file.a_tones_comb_cust)
     phis = io.load(io.file.p_tones_comb_cust)
